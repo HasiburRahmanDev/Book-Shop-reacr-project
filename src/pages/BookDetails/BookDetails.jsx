@@ -1,5 +1,6 @@
 import React from "react";
 import { Link, useLoaderData, useParams } from "react-router";
+import { storeToDb } from "../../utility/addToDB";
 
 const BookDetails = () => {
   const { id } = useParams();
@@ -7,6 +8,15 @@ const BookDetails = () => {
   const data = useLoaderData();
   const singleBook = data.find((book) => book.bookId === bookId);
   const { bookName, image, review, publisher, rating } = singleBook;
+
+  const handleMarkAsRead = (id) => {
+    //stored with id
+    // where to store
+    // array or collection
+    // if book already exist then show an alert
+    // if book is not exist then push the data
+    storeToDb(id);
+  };
   return (
     <div className="card bg-base-100 w-96 shadow-sm">
       <figure>
@@ -17,13 +27,15 @@ const BookDetails = () => {
           {bookName}
           <div className="badge badge-secondary">NEW</div>
         </h2>
-        <p>
-          A card component has a figure, a body part, and inside body there are
-          title and actions parts
-        </p>
+        <p>{review}</p>
         <div className="card-actions justify-end">
-          <div className="badge badge-outline">Fashion</div>
-          <div className="badge badge-outline">Products</div>
+          <button
+            onClick={() => handleMarkAsRead(id)}
+            className="btn btn-accent"
+          >
+            Mark as Read
+          </button>
+          <button className="btn btn-active">Wish as Read</button>
         </div>
       </div>
     </div>
